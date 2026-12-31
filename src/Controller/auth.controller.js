@@ -524,7 +524,7 @@ export let Getme = async (req, res) => {
       let arr = ele.participants;
       for (const e of arr) {
         let usera = await UserModel.findById({ _id: e });
-        if (id.equals(usera._id)) {
+        if (id.equals(usera?._id)) {
           continue;
         } else {
           let a = { arr: usera, id: ele._id };
