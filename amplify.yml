@@ -4,18 +4,15 @@ frontend:
     preBuild:
       commands:
         - nvm use 22
-        - npm ci --prefix client
         - npm ci --prefix server --omit=dev
     build:
       commands:
-        - npm run build --prefix client
         - mkdir -p .amplify-hosting/compute/default .amplify-hosting/static
         - cp -r server/. .amplify-hosting/compute/default/
-        - cp -r client/dist .amplify-hosting/compute/default/public
-        - cp -r client/dist/. .amplify-hosting/static/
+        - cp -r server/public/. .amplify-hosting/static/
         - env | grep -e MONGODB_URI -e CLOUDINARY -e JWT_SECRET >> .amplify-hosting/compute/default/.env || true
         - cp deploy-manifest.json .amplify-hosting/
   artifacts:
     baseDirectory: .amplify-hosting
     files:
-      - '**/*'
+      - "**/*"
